@@ -185,3 +185,201 @@ performance.
 The model comparison helped identify a
 suitable machine learning model for
 low-yield risk prediction.
+
+:::writing{variant="document" id="63821"}
+# Energy Consumption Prediction Using Machine Learning
+
+## Project Overview
+
+This project focuses on predicting energy consumption in a steel industry using Machine Learning techniques.
+
+The system analyzes industrial energy-related features and predicts energy consumption (`Usage_kWh`) using a trained Random Forest Regression model.
+
+A Flask-based web dashboard is also developed to visualize energy consumption patterns and allow users to generate energy predictions through an interactive form.
+
+## Objectives
+
+- Analyze industrial energy consumption data.
+- Perform data cleaning and preprocessing.
+- Apply feature encoding and standardization.
+- Implement Principal Component Analysis (PCA) for dimensionality reduction analysis.
+- Train and compare multiple Machine Learning regression models.
+- Select the best-performing model.
+- Develop a Flask dashboard for energy prediction.
+- Visualize model performance and feature importance.
+
+## Dataset Information
+
+**Dataset:** Steel Industry Energy Consumption Dataset
+
+- Total Records: 35,040
+- Original Input Features: 12
+- Target Variable: `Usage_kWh`
+- Problem Type: Regression
+
+### Input Features
+
+- Lagging_Current_Reactive.Power_kVarh
+- Leading_Current_Reactive_Power_kVarh
+- Lagging_Current_Power_Factor
+- Leading_Current_Power_Factor
+- NSM
+- WeekStatus
+- Day_of_week
+- Load_Type
+- hour
+- month
+- is_weekend
+- Power Factor Ratio
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- PCA
+- Random Forest Regressor
+- Flask
+- HTML
+- CSS
+- Joblib
+- Jupyter Notebook
+- Git and GitHub
+
+## Machine Learning Workflow
+
+1. Data Loading and Exploration
+2. Data Cleaning and Preprocessing
+3. Handling Numerical and Categorical Features
+4. Feature Encoding using ColumnTransformer
+5. Feature Scaling using StandardScaler
+6. PCA Analysis
+7. Model Training and Comparison
+8. Random Forest Model Selection
+9. Model Saving using Joblib
+10. Flask Dashboard Development
+
+## Model Information
+
+The selected model is:
+
+**Random Forest Regressor**
+
+Target Variable: `Usage_kWh`
+
+The original 12 input features are transformed into 21 processed features through preprocessing and categorical encoding.
+
+The fitted preprocessing and scaling objects are saved separately and reused during prediction.
+
+PCA is also explored for dimensionality reduction analysis.
+
+## Flask Dashboard Features
+
+The web dashboard provides:
+
+### 1. Data Visualization
+
+- Actual vs Predicted Energy Consumption
+- Energy Consumption Distribution
+- Random Forest Feature Importance
+
+### 2. Energy Prediction
+
+Users can enter energy-related input values through an interactive form.
+
+The Flask application processes the input using the saved preprocessing objects and trained model to generate predicted energy consumption in kWh.
+
+## Project Structure
+
+```text
+internship/
+│
+├── data/
+│   └── energy/
+│
+├── models/
+│   ├── energy_model.pkl
+│   ├── preprocessor.pkl
+│   └── scaler.pkl
+│
+├── notebooks/
+│   └── pca.ipynb
+│
+├── reports/
+│
+├── src/
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── style.css
+│   ├── actual_vs_predicted.png
+│   ├── energy_distribution.png
+│   └── feature_importance.png
+│
+├── app.py
+├── requirements.txt
+├── README.md
+└── LICENSE
+```
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to Project Folder
+
+```bash
+cd internship
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run Flask Application
+
+```bash
+python app.py
+```
+
+### 5. Open Dashboard
+
+Open the following URL in your browser:
+
+```text
+http://127.0.0.1:5000/
+```
+
+## Expected Output
+
+The application provides an interactive dashboard where users can:
+
+- Explore energy consumption visualizations.
+- Understand model predictions.
+- View important input features.
+- Enter energy-related values.
+- Receive predicted energy consumption in kWh.
+
+## Future Improvements
+
+- Improve prediction accuracy through hyperparameter tuning.
+- Add additional regression models.
+- Enhance dashboard design and responsiveness.
+- Implement interactive charts.
+- Deploy the Flask application online.
+
+## Author
+
+**Nadia Khan**
+

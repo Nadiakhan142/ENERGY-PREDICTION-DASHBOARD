@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Energy Prediction Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <div>
+            <h1>Energy Prediction Dashboard</h1>
+            <p>AI-Based Energy Consumption Analysis</p>
+        </div>
+        <div class="status">Random Forest Model</div>
+    </header>
+
+
+    <!-- OVERVIEW -->
+    <section class="overview">
+
+        <div class="card">
+            <h3>Dataset Records</h3>
+            <h2>35,040</h2>
+            <p>Total observations</p>
+        </div>
+
+        <div class="card">
+            <h3>Input Features</h3>
+            <h2>12</h2>
+            <p>Original features</p>
+        </div>
+
+        <div class="card">
+            <h3>Model</h3>
+            <h2>Random Forest</h2>
+            <p>Regression algorithm</p>
+        </div>
+
+    </section>
+
+
+    <!-- GRAPHS -->
+    <section class="section">
+
+        <h2>Energy Data Visualization</h2>
+
+        <div class="charts">
+
+            <div class="chart-card">
+                <h3>Actual vs Predicted Energy</h3>
+                <img src="{{ url_for('static',
+                    filename='actual_vs_predicted.png') }}"
+                    alt="Actual versus predicted graph">
+            </div>
+
+            <div class="chart-card">
+                <h3>Energy Consumption Distribution</h3>
+                <img src="{{ url_for('static',
+                    filename='energy_distribution.png') }}"
+                    alt="Energy distribution graph">
+            </div>
+
+            <div class="chart-card full-width">
+                <h3>Feature Importance</h3>
+                <img src="{{ url_for('static',
+                    filename='feature_importance.png') }}"
+                    alt="Feature importance graph">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PREDICTION FORM -->
+    <section class="section prediction-section">
+
+        <h2>Energy Consumption Prediction</h2>
+
+        <p>Enter the required information to predict energy usage.</p>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Lagging Reactive Power (kVarh)</label>
+                    <input type="number" step="any"
+                    name="Lagging_Current_Reactive.Power_kVarh"
+                    required>
+                </div>
+
+                <div class="form-group">
+                    <label>Leading Reactive Power (kVarh)</label>
+                    <input type="number" step="any"
+                    name="Leading_Current_Reactive_Power_kVarh"
+                    required>
+                </div>
+
+                <div class="form-group">
+                    <label>Lagging Power Factor</label>
+                    <input type="number" step="any"
+                    name="Lagging_Current_Power_Factor"
+                    required>
+                </div>
+
+                <div class="form-group">
+                    <label>Leading Power Factor</label>
+                    <input type="number" step="any"
+                    name="Leading_Current_Power_Factor"
+                    required>
+                </div>
+
+                <div class="form-group">
+                    <label>NSM</label>
+                    <input type="number" name="NSM"
+                    min="0" max="86399" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Week Status</label>
+                    <select name="WeekStatus" required>
+                        <option value="Weekday">Weekday</option>
+                        <option value="Weekend">Weekend</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Day of Week</label>
+                    <select name="Day_of_week" required>
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+                        <option>Sunday</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Load Type</label>
+                    <select name="Load_Type" required>
+                        <option value="Light_Load">Light Load</option>
+                        <option value="Medium_Load">Medium Load</option>
+                        <option value="Maximum_Load">Maximum Load</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Hour</label>
+                    <input type="number" name="hour"
+                    min="0" max="23" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Month</label>
+                    <input type="number" name="month"
+                    min="1" max="12" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Is Weekend (0 or 1)</label>
+                    <select name="is_weekend" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Power Factor Ratio</label>
+                    <input type="number" step="any"
+                    name="Power Factor Ratio" required>
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Predict Energy Consumption
+            </button>
+
+        </form>
+
+
+        <!-- PREDICTION RESULT -->
+        {% if prediction is not none %}
+
+        <div class="result">
+
+            <h3>Prediction Result</h3>
+
+            <h1>{{ prediction }} kWh</h1>
+
+            <p>Predicted Energy Consumption</p>
+
+        </div>
+
+        {% endif %}
+
+
+        {% if error %}
+
+        <div class="error">
+            Error: {{ error }}
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <footer>
+        <p>Energy Prediction System | Machine Learning Project</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
